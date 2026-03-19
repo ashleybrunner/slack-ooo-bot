@@ -19,6 +19,7 @@ class Config:
     GOOGLE_CREDENTIALS_JSON = os.getenv('GOOGLE_CREDENTIALS_JSON')
     GOOGLE_SHEET_ID = os.getenv('GOOGLE_SHEET_ID')
     GOOGLE_CALENDAR_ID = os.getenv('GOOGLE_CALENDAR_ID')
+    GOOGLE_DELEGATED_USER = os.getenv('GOOGLE_DELEGATED_USER')
 
     # Server
     PORT = int(os.getenv('PORT', '3000'))
@@ -32,6 +33,7 @@ class Config:
             ('GOOGLE_CREDENTIALS_JSON', cls.GOOGLE_CREDENTIALS_JSON),
             ('GOOGLE_SHEET_ID', cls.GOOGLE_SHEET_ID),
             ('GOOGLE_CALENDAR_ID', cls.GOOGLE_CALENDAR_ID),
+            ('GOOGLE_DELEGATED_USER', cls.GOOGLE_DELEGATED_USER),
         ]
 
         missing = [name for name, value in required if not value]

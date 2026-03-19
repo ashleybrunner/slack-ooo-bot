@@ -15,7 +15,8 @@ class CalendarClient:
     def __init__(self):
         creds_info = Config.get_google_credentials()
         creds = Credentials.from_service_account_info(creds_info, scopes=SCOPES)
-        self.service = build('calendar', 'v3', credentials=creds)
+        delegated_creds = creds.with_subject(Config.GOOGLE_DELEGATED_USER)
+        self.service = build('calendar', 'v3', credentials=delegated_creds)
         self.calendar_id = Config.GOOGLE_CALENDAR_ID
 
     def create_ooo_event(self, full_name, start_date, end_date):
