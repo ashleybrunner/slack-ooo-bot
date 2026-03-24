@@ -97,35 +97,24 @@ def handle_submission(ack, body, client, view):
 
     submitted_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
-    date_range = start_date if start_date == end_date else f"{start_date} to {end_date}"
-    sheet_ok = False
-    calendar_ok = False
-
     try:
         sheets.append_ooo(full_name, start_date, end_date, reason, submitted_at)
-        sheet_ok = True
-        logger.info(f"Sheet updated for {full_name} ({date_range})")
-    except Exception as e:
-        logger.error(f"SHEET ERROR for {full_name}: {e}", exc_info=True)
-
-    try:
         calendar.create_ooo_event(full_name, start_date, end_date)
-        calendar_ok = True
-        logger.info(f"Calendar event created for {full_name} ({date_range})")
-    except Exception as e:
-        logger.error(f"CALENDAR ERROR for {full_name}: {e}", exc_info=True)
 
-    if sheet_ok and calendar_ok:
+        date_range = start_date if start_date == end_date else f"{start_date} to {end_date}"
+        reason_text = f" — {reason}" if reason else ""
+        client.chat_postMessage(
+            channel=Config.SLACK_TIMEOFF_CHANNEL,
+            text=f"{full_name} will be OOO {date_range}{reason_text}",
+        )
         client.chat_postMessage(
             channel=user_id,
             text=f"Your OOO ({date_range}) has been logged and added to the calendar.",
         )
-    elif sheet_ok:
-        client.chat_postMessage(
-            channel=user_id,
-            text=f"Your OOO ({date_range}) has been logged, but there was an issue adding it to the calendar. Please notify an admin.",
-        )
-    else:
+        logger.info(f"OOO submitted: {full_name} {start_date} to {end_date}")
+
+    except Exception as e:
+        logger.error(f"Error processing OOO for {full_name}: {e}")
         client.chat_postMessage(
             channel=user_id,
             text="Something went wrong submitting your OOO. Please try again or contact an admin.",

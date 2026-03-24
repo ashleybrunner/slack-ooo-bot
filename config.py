@@ -20,6 +20,7 @@ class Config:
     GOOGLE_SHEET_ID = os.getenv('GOOGLE_SHEET_ID')
     GOOGLE_CALENDAR_ID = os.getenv('GOOGLE_CALENDAR_ID')
     GOOGLE_DELEGATED_USER = os.getenv('GOOGLE_DELEGATED_USER')
+    SLACK_TIMEOFF_CHANNEL = os.getenv('SLACK_TIMEOFF_CHANNEL')
 
     # Server
     PORT = int(os.getenv('PORT', '3000'))
@@ -34,6 +35,7 @@ class Config:
             ('GOOGLE_SHEET_ID', cls.GOOGLE_SHEET_ID),
             ('GOOGLE_CALENDAR_ID', cls.GOOGLE_CALENDAR_ID),
             ('GOOGLE_DELEGATED_USER', cls.GOOGLE_DELEGATED_USER),
+            ('SLACK_TIMEOFF_CHANNEL', cls.SLACK_TIMEOFF_CHANNEL),
         ]
 
         missing = [name for name, value in required if not value]
